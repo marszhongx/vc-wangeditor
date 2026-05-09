@@ -97,14 +97,16 @@ export default {
   },
   watch: {
     disabled(value) {
-      if (value) {
-        this.editor.disable();
-      } else {
-        this.editor.enable();
+      if (this.editor) {
+        if (value) {
+          this.editor.disable();
+        } else {
+          this.editor.enable();
+        }
       }
     },
     value(value) {
-      if (value !== this.editorValue) {
+      if (this.editor && value !== this.editorValue) {
         this.writeValue(value);
       }
     },
@@ -113,9 +115,10 @@ export default {
     this.initEditor();
   },
   beforeDestroy() {
-    // 销毁编辑器
-    this.editor.destroy();
-    this.editor = null;
+    if (this.editor) {
+      this.editor.destroy();
+      this.editor = null;
+    }
   },
   methods: {
     /**
